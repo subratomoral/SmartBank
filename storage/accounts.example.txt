@@ -1,0 +1,2 @@
+122026000001|"Alice Example"|"9000000001"|"alice@example.com"|"123 Test Street, Sample City"|500000
+122026000002|"Bob Example"|"9000000002"|"bob@example.com"|"456 Demo Road, Sample City"|250000
