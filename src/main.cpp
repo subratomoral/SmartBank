@@ -304,14 +304,18 @@ std::string readMaskedLine(const char *prompt, bool &ok) {
   return input;
 }
 
-void verifyPinIfSet(Bank &bank, const std::string &accountNumber) {
+void requireVerifiedPin(Bank &bank, const std::string &accountNumber) {
   const BankAccount &account = bank.findAccount(accountNumber);
-  if (!account.hasPin()) {
-    return;
+  if (account.getStatus() == BankAccount::AccountStatus::Closed) {
+    throw std::runtime_error("Account is closed.");
   }
   if (account.isFrozen()) {
     throw std::runtime_error(
         "Account is frozen. Unfreeze it before proceeding.");
+  }
+  if (!account.hasPin()) {
+    throw std::runtime_error(
+        "PIN is not set for this account. Please set a PIN first (option 10).");
   }
 
   bool ok = false;
@@ -498,20 +502,18 @@ int main() {
                                              "Invalid balance input.");
 
           bool pinOk = false;
-          const std::string pin = readMaskedLine(
-              "Enter PIN (4-6 digits, leave blank to skip): ", pinOk);
+          const std::string pin =
+              readMaskedLine("Enter PIN (4-6 digits): ", pinOk);
           if (!pinOk) {
             throw std::invalid_argument("PIN input aborted.");
           }
-          if (!pin.empty() && !Security::isValidPinFormat(pin)) {
+          if (!Security::isValidPinFormat(pin)) {
             throw std::invalid_argument("PIN must be 4 to 6 digits");
           }
 
           std::string accountNumber =
               bank.createAccount(name, phone, email, address, initialBalance);
-          if (!pin.empty()) {
-            bank.setAccountPin(accountNumber, pin);
-          }
+          bank.setAccountPin(accountNumber, pin);
 
           FileStorage::saveAccounts(bank);
 
@@ -564,7 +566,7 @@ int main() {
           std::cout << "Enter account number: ";
           std::getline(std::cin, accountNumber);
 
-          verifyPinIfSet(bank, accountNumber);
+          requireVerifiedPin(bank, accountNumber);
 
           amount = readAmountInPaise("Enter withdrawal amount (rupees): ",
                                      "Invalid amount input.");
@@ -601,7 +603,7 @@ int main() {
           std::cout << "Enter sender account number: ";
           std::getline(std::cin, fromAccount);
 
-          verifyPinIfSet(bank, fromAccount);
+          requireVerifiedPin(bank, fromAccount);
 
           std::cout << "Enter receiver account number: ";
           std::getline(std::cin, toAccount);
@@ -671,7 +673,7 @@ int main() {
           std::cout << "Enter account number: ";
           std::getline(std::cin, accountNumber);
 
-          verifyPinIfSet(bank, accountNumber);
+          requireVerifiedPin(bank, accountNumber);
 
           std::cout << "Enter new name: ";
           std::getline(std::cin, name);
@@ -699,7 +701,7 @@ int main() {
           std::cout << "Enter account number: ";
           std::getline(std::cin, accountNumber);
 
-          verifyPinIfSet(bank, accountNumber);
+          requireVerifiedPin(bank, accountNumber);
 
           std::cout << "Enter account holder name: ";
           std::getline(std::cin, accountHolderName);
@@ -726,7 +728,13 @@ int main() {
           std::cout << "Enter account number: ";
           std::getline(std::cin, accountNumber);
 
-          verifyPinIfSet(bank, accountNumber);
+          const BankAccount &pinAccount = bank.findAccount(accountNumber);
+          if (pinAccount.getStatus() == BankAccount::AccountStatus::Closed) {
+            throw std::runtime_error("Cannot set PIN on a closed account");
+          }
+          if (pinAccount.hasPin()) {
+            requireVerifiedPin(bank, accountNumber);
+          }
 
           bool pinOk = false;
           const std::string newPin =

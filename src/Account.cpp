@@ -367,7 +367,7 @@ void BankAccount::setPin(const std::string &pin) {
 
 bool BankAccount::verifyPin(const std::string &pin) {
   if (!hasPin()) {
-    return true;
+    return false;
   }
   if (Security::verifyPin(pin, pinSalt, pinHash)) {
     failedPinAttempts = 0;

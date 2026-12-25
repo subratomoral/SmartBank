@@ -19,7 +19,7 @@ All monetary values are stored in **paise** (`std::int64_t`) rather than floatin
 ### Implemented
 - **Account Creation** — Automatically generates unique 12-character account numbers in `MMYYYY######` format (month, year, and monthly sequence `000001`–`999999`).
 - **Display All Accounts** — Lists stored account details, balances formatted in Indian rupees (`₹`), account status (`Active` / `Frozen` / `Closed`), and whether a PIN is set.
-- **Salted PBKDF2-HMAC-SHA256 PIN Security** — Optional 4–6 digit PIN per account (`Security.h` / `Security.cpp`) using a random 16-byte salt, 20,000 PBKDF2-HMAC-SHA256 iterations, constant-time comparison, and automatic account freeze after 3 consecutive failed attempts.
+- **Salted PBKDF2-HMAC-SHA256 PIN Security** — Mandatory 4–6 digit PIN on account creation (`Security.h` / `Security.cpp`) using a random 16-byte salt, 20,000 PBKDF2-HMAC-SHA256 iterations, constant-time comparison, and automatic account freeze after 3 consecutive failed attempts. Withdrawals, transfers, updates, and account closing all require a configured and verified PIN (legacy accounts without a PIN must set one via option `10` first).
 - **Freeze / Unfreeze Account** — Supports temporary `Frozen` state (blocks withdrawals, outgoing transfers, updates, and closing while allowing deposits and history/audit viewing).
 - **Deposit & Withdraw** — Validates positive amounts, prevents `std::int64_t` overflow on deposit, rejects insufficient-balance withdrawals, enforces PIN verification, and records failed attempts (`Failed` status) with failure reasons.
 - **Fund Transfers & Daily Limit** — Transfers funds atomically in memory between distinct accounts with PIN verification, recipient-name confirmation, a ₹25,000.00/day transfer limit in the CLI, and recipient overflow checks.
@@ -237,7 +237,7 @@ Each line in `storage/transactions.txt` follows (`<type>`: `0` = `Deposit`, `1` 
 
 ## Current Limitations & Security Notes
 
-- **Optional PIN Scope:** Accounts can set an optional 4–6 digit PBKDF2-HMAC-SHA256 PIN (with 3-strike auto-freeze), while `freezeAccount()`, `unfreezeAccount()`, and `reverseTransfer()` operate without separate admin roles.
+- **PIN Enforcement Scope:** New accounts require a 4–6 digit PBKDF2-HMAC-SHA256 PIN (with 3-strike auto-freeze) and all withdrawals, transfers, updates, and account closures require PIN verification (legacy accounts loaded without a PIN must set one via option `10` before transacting), while `freezeAccount()`, `unfreezeAccount()`, and `reverseTransfer()` operate without separate admin roles.
 - **Startup File Requirement:** `storage/accounts.txt` must exist before launching the application; otherwise `FileStorage::loadAccounts()` throws `"Unable to open account file"` and exits.
 - **Platform Support:** `Bank::createAccount()`, `Bank::getCurrentTimestamp()`, `FileStorage` WAL (`fsync`), and `main.cpp` masked PIN input (`termios.h`) target POSIX platforms (macOS/Linux).
 - **Plaintext Account Metadata:** Customer details and transaction logs are stored in plaintext in `storage/`; only PINs are salted and hashed. Do **not** store real personal or financial data.

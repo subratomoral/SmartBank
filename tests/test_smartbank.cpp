@@ -113,6 +113,8 @@ void testAccountValidationAndStatus() {
                                    "insufficient balance throws");
 
   // PIN & 3-strike freeze
+  expect(!acc.hasPin() && !acc.verifyPin("1234"),
+         "verifyPin returns false when no PIN is set");
   acc.setPin("4321");
   expect(acc.hasPin(), "hasPin true after setPin");
   expect(!acc.verifyPin("0000") && acc.getFailedPinAttempts() == 1 &&
