@@ -9,6 +9,7 @@ compile_commands.json
 
 # Compiled binaries & object files
 /SmartBank
+/SmartBankTests
 *.o
 *.obj
 *.out
@@ -35,6 +36,8 @@ src/tempCodeRunnerFile.*
 
 # Runtime application data (never commit live account data)
 storage/accounts.txt
+storage/transactions.txt
+storage/wal.log
 storage/*.tmp
 
 # Environment / secrets (future-proofing)

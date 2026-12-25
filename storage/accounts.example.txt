@@ -1,2 +1,6 @@
-122026000001|"Alice Example"|"9000000001"|"alice@example.com"|"123 Test Street, Sample City"|500000
-122026000002|"Bob Example"|"9000000002"|"bob@example.com"|"456 Demo Road, Sample City"|250000
+122026000001|"Aarav Sharma"|"+91-90000-00001"|"aarav.sharma@example.com"|"12 MG Road, Bengaluru, KA"|1874925|0
+122026000002|"Priya Nair"|"+91-90000-00002"|"priya.nair@example.com"|"45 Marine Drive, Kochi, KL"|1400050|0
+122026000003|"Rohan Verma"|"+91-90000-00003"|"rohan.verma@example.com"|"88 Connaught Place, New Delhi, DL"|5249901|0
+122026000004|"Ananya Iyer"|"+91-90000-00004"|"ananya.iyer@example.com"|"19 Anna Salai, Chennai, TN"|1325124|0
+122026000005|"Vikram Patel"|"+91-90000-00005"|"vikram.patel@example.com"|"74 CG Road, Ahmedabad, GJ"|0|1
+122026000006|"Neha Kulkarni"|"+91-90000-00006"|"neha.kulkarni@example.com"|"31 FC Road, Pune, MH"|425075|0
