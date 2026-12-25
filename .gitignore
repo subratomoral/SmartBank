@@ -1,0 +1,43 @@
+# Build directories & CMake outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Compiled binaries & object files
+/SmartBank
+*.o
+*.obj
+*.out
+*.exe
+*.app
+*.a
+*.so
+*.dylib
+*.dSYM/
+
+# Editor & Code Runner artifacts
+.vscode/
+.idea/
+tempCodeRunnerFile
+tempCodeRunnerFile.*
+src/tempCodeRunnerFile
+src/tempCodeRunnerFile.*
+
+# macOS system files
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Runtime application data (never commit live account data)
+storage/accounts.txt
+storage/*.tmp
+
+# Environment / secrets (future-proofing)
+.env
+*.pem
+*.key
